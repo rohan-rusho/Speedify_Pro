@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_background">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/titleSpeedify"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Speedify"
+        android:textColor="#FFFFFF"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="40dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Input Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/inputCardSpeedify"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        android:layout_marginTop="28dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardElevation="6dp"
+        app:layout_constraintTop_toBottomOf="@id/titleSpeedify"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enter Speed"
+                android:textSize="16sp"
+                android:textColor="#009688"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+
+            <EditText
+                android:id="@+id/inputSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Enter speed"
+                android:background="@drawable/rounded_input"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="14dp"
+                android:padding="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="From Unit"
+                android:textSize="16sp"
+                android:textColor="#009688"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerFromUnit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/rounded_input"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="To Unit"
+                android:textSize="16sp"
+                android:textColor="#009688"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerToUnit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/rounded_input"
+                android:layout_marginBottom="18dp"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnConvertSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="CONVERT"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/blue_gradient"
+                android:textSize="18sp"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Result Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/resultCardSpeedify"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        app:cardCornerRadius="18dp"
+        app:cardBackgroundColor="#E3F2FD"
+        app:layout_constraintTop_toBottomOf="@id/inputCardSpeedify"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/textSpeedResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Converted Speed"
+                android:textColor="#00B8D9"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Bottom Bar: Copy, Share (initially hidden), Reset Button (always visible) -->
+    <LinearLayout
+        android:id="@+id/bottomBarSpeedify"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="28dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Copy Button, hidden initially -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCopySpeedify"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="COPY"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/copy"
+            android:textSize="18sp"
+            android:layout_marginEnd="12dp"
+            android:visibility="gone"/>
+
+        <!-- Share Button, hidden initially -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnShareSpeedify"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="SHARE"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/share"
+            android:textSize="18sp"
+            android:layout_marginEnd="12dp"
+            android:visibility="gone"/>
+
+        <!-- Reset Button, always visible -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnResetSpeedify"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="RESET"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/restart"
+            android:textSize="18sp"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
